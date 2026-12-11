@@ -1,111 +1,100 @@
-# Machine Learning-Based Phishing Website Detection
 
-## Project Overview
+# Adversarial Robustness Evaluation of CNNs Using FGSM
 
-This project investigates the effectiveness of supervised
-machine learning algorithms in detecting phishing websites
-using extracted website security features.
+## Overview
+
+This project investigates the vulnerability of a
+Convolutional Neural Network (CNN) to adversarial
+examples generated using the Fast Gradient Sign Method
+(FGSM).
+
+The experiment uses MNIST handwritten digit images.
 
 ## Dataset
 
-- Source: UCI Machine Learning Repository
-- Dataset: Phishing Websites
-- Total records: 11,055
-- Input features: 30
-- Legitimate records: 6,157
-- Phishing records: 4,898
+- Dataset: MNIST
+- Training images: 60,000
+- Testing images: 10,000
+- Image dimensions: 28 x 28
+- Classes: 10 (digits 0-9)
 
-Dataset link:
-https://archive.ics.uci.edu/dataset/327/phishing+websites
+## CNN Architecture
 
-## Methodology
+- Convolutional layer 1: 32 filters
+- Convolutional layer 2: 64 filters
+- Max pooling
+- Fully connected layer: 128 neurons
+- Output layer: 10 classes
+- Optimizer: Adam
+- Training epochs: 2
 
-1. Exploratory data analysis
-2. Duplicate and conflicting label analysis
-3. Group-aware train/test splitting
-4. Machine learning model training
-5. Group-aware cross-validation
-6. Performance evaluation
-7. Feature importance analysis
-8. Model serialization and verification
+## Baseline Performance
 
-## Data Leakage Prevention
+Test accuracy on clean images: 98.55%
 
-The dataset contained 5,270 repeated feature rows
-and 64 feature combinations with conflicting labels.
+## Adversarial Attack
 
-StratifiedGroupKFold was used to ensure that identical
-feature combinations did not appear in both the training
-and testing sets.
+Fast Gradient Sign Method (FGSM).
 
-- Training samples: 8,841
-- Testing samples: 2,214
-- Overlapping feature groups: 0
+The experiment evaluates five perturbation strengths:
 
-## Experimental Results
+| Epsilon | Adversarial Accuracy | Attack Success Rate |
+|---|---:|---:|
+| 0.00 | 98.55% | 0.00% |
+| 0.05 | 95.06% | 3.54% |
+| 0.10 | 87.78% | 10.93% |
+| 0.20 | 52.16% | 47.07% |
+| 0.30 | 10.05% | 89.80% |
 
-| Model | Accuracy | Precision | Recall | F1-score |
-|---|---:|---:|---:|---:|
-| Random Forest | 95.26% | 93.95% | 95.22% | 94.58% |
-| Decision Tree | 93.54% | 91.41% | 93.97% | 92.67% |
-| Logistic Regression | 91.60% | 91.19% | 89.29% | 90.23% |
-| Dummy Classifier | 56.55% | 0.00% | 0.00% | 0.00% |
+Attack success rate is calculated among images
+correctly classified before the attack.
 
-Random Forest achieved the highest mean cross-validation
-F1-score of 94.61%, with a standard deviation of
-0.37 percentage points across three folds.
+## Visualizations
 
-## Model Comparison
+### Robustness Curve
 
-![Model Comparison](model_comparison.png)
+![FGSM Robustness](fgsm_robustness.png)
 
-## Confusion Matrix
+### Adversarial Examples
 
-![Confusion Matrix](confusion_matrix.png)
-
-## Feature Importance
-
-![Feature Importance](feature_importance.png)
-
-SSL final state and URL of anchor were the two most
-important features according to the Random Forest's
-built-in feature importance measure.
+![FGSM Examples](fgsm_examples.png)
 
 ## Technologies
 
 - Python
-- Pandas
+- PyTorch
+- Torchvision
 - NumPy
-- Scikit-learn
+- Pandas
 - Matplotlib
-- Joblib
 - Google Colab
 
-## Reproducibility
+## Methodology
 
-Install the dependencies:
-
-    pip install -r requirements.txt
-
-Open the project notebook and execute the cells in order.
+1. Download and prepare MNIST.
+2. Train a CNN classifier.
+3. Evaluate clean test accuracy.
+4. Implement untargeted white-box FGSM.
+5. Generate adversarial examples at different epsilon values.
+6. Measure adversarial accuracy and attack success rate.
+7. Visualize image perturbations and robustness results.
 
 ## Limitations
 
-- The model requires pre-extracted website features.
-- Direct classification of raw URLs is not implemented.
-- Performance is specific to the selected dataset.
-- Grouping identical features does not guarantee domain
-  or temporal independence.
-- Feature importance does not establish causation.
+- Experiments are restricted to MNIST.
+- Only one CNN architecture was evaluated.
+- FGSM is a white-box, single-step attack.
+- Results do not establish robustness against other
+  attack methods or real-world image systems.
 
 ## Future Work
 
-- Implement automatic URL feature extraction.
-- Evaluate on more recent phishing datasets.
-- Investigate model robustness and generalization.
-- Explore additional model interpretation methods.
+- Evaluate additional adversarial attack methods.
+- Investigate adversarial training.
+- Compare different CNN architectures.
+- Evaluate defensive techniques.
 
 ## Development
 
-Independent undergraduate learning project developed
-with AI-assisted coding and debugging.
+Independent undergraduate technical project
+developed with AI-assisted coding and debugging.
